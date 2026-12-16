@@ -119,7 +119,10 @@ endif()
 ########################################################################
 # Find boost
 ########################################################################
-find_package(Boost "1.65" REQUIRED chrono thread system)
+# Boost.System has been header-only since 1.69, and Boost 1.89 removed its
+# CMake component (boost_systemConfig.cmake), so asking for "system" fails
+# to configure on Ubuntu 26.04 (Boost 1.90). Nothing here links it by name.
+find_package(Boost "1.69" REQUIRED chrono thread)
 
 if(NOT Boost_FOUND)
     message(FATAL_ERROR "Boost required to compile osmosdr")
